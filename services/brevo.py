@@ -53,5 +53,3 @@ def send_email(contact):
         f"{contact['email']} -> "
         f"{response.status_code}"
     )
-    if response.status_code != 201:
-        print(response.text)

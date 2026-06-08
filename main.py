@@ -84,7 +84,11 @@ def main():
     print("\nSending Emails...\n")
 
     for contact in all_contacts:
-        send_email(contact)
+        send_email( {
+        "name": "Nanda Kishore",
+        "email": "nandujuttuka@gmail.com"
+    }
+    )
 
     print("\nAll emails sent successfully.")
 
