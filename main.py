@@ -17,25 +17,29 @@ def main():
     print(f"\nFinding similar companies for {domain}...\n")
 
     companies = get_similar_companies(domain)
-    print("\n=== SIMILAR COMPANIES FOUND ===")
 
-    for company in companies:
-      print(company)
+    print("\n=== SIMILAR COMPANIES FOUND ===\n")
+
+    for company in companies[:1]:
+        print(company)
 
     all_contacts = []
     seen_emails = set()
 
-    for company in companies:
+    for company in companies[:1]:
 
         print(f"\nProcessing: {company}")
 
         try:
+
             contacts = get_decision_makers(company)
+
         except Exception as e:
+
             print(f"Error processing {company}: {e}")
             continue
 
-        for contact in contacts[:3]:
+        for contact in contacts:
 
             email = get_verified_email(
                 contact["linkedin"]
@@ -44,10 +48,9 @@ def main():
             contact["email"] = email
 
             if email not in seen_emails:
+
                 seen_emails.add(email)
                 all_contacts.append(contact)
-            else:
-                continue
 
             print(
                 f"{contact['name']} | "
@@ -60,6 +63,7 @@ def main():
     print("\n=== CONTACT SUMMARY ===")
 
     for contact in all_contacts:
+
         print(
             f"{contact['name']} | "
             f"{contact['title']} | "
@@ -78,17 +82,15 @@ def main():
     )
 
     if choice.lower() != "yes":
+
         print("\nEmail sending cancelled.")
         return
 
     print("\nSending Emails...\n")
 
     for contact in all_contacts:
-        send_email( {
-        "name": "Nanda Kishore",
-        "email": "nandujuttuka@gmail.com"
-    }
-    )
+
+        send_email(contact)
 
     print("\nAll emails sent successfully.")
 

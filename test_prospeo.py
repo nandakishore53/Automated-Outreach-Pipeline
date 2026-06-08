@@ -4,7 +4,7 @@ print("Testing Prospeo...\n")
 
 contacts = get_decision_makers("google.com")
 
-print("\n===== FINAL CONTACTS =====")
+print("\n===== CONTACTS =====\n")
 
 for contact in contacts[:5]:
     print(contact)

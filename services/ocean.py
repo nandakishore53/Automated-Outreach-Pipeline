@@ -47,10 +47,10 @@ def get_similar_companies(domain):
 
             company = item.get("company", {})
 
-            domain = company.get("domain")
+            company_domain = company.get("domain")
 
-            if domain:
-                companies.append(domain)
+            if company_domain:
+                companies.append(company_domain)
 
         return companies
 

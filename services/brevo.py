@@ -15,7 +15,7 @@ def send_email(contact):
     payload = {
         "sender": {
             "name": "Nanda Kishore",
-            "email": "nandujuttuka@gmail.com"
+            "email": "YOUR_VERIFIED_EMAIL"
         },
         "to": [
             {
